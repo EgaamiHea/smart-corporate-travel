@@ -14,9 +14,28 @@ from config.settings import settings
 
 @pytest.fixture(scope="session")
 def _playwright():
-    """会话级 playwright 实例，所有 request context 共享（Sync API 不允许多个实例）。"""
+    """会话级 playwright 实例，所有 request context 共享（Sync API 不允许多个实 例）。"""
     with sync_playwright() as p:
         yield p
+
+
+@pytest.fixture(scope="session")
+def browser(_playwright):
+    """会话级 Chromium 实例（进程复用，页面在 function 级隔离）。"""
+    if not settings.ui_ready:
+        pytest.skip("UI_BASE_URL 未配置（检查 .env）")
+    browser = _playwright.chromium.launch(headless=True)
+    yield browser
+    browser.close()
+
+
+@pytest.fixture(scope="function")
+def page(browser):
+    """函数级页面：用例间上下文隔离（每次重新加载 Flutter 语义树）。"""
+    context = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = context.new_page()
+    yield page
+    context.close()
 
 
 @pytest.fixture(scope="session")

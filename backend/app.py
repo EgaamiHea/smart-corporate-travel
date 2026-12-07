@@ -315,4 +315,6 @@ def assistant():
 
 if __name__ == "__main__":
     port = int(os.environ.get("MOCK_PORT", "8001"))
-    app.run(host="127.0.0.1", port=port, debug=True)
+    # debug 默认关闭：避免 Flask reloader 长驻时 master 持 socket 不应答。
+    debug = os.environ.get("FLASK_DEBUG", "0") == "1"
+    app.run(host="127.0.0.1", port=port, debug=debug)

@@ -70,15 +70,26 @@ python -m pytest tests/ --tier smoke
 
 # 3. Flutter 客户端（Web 端）
 flutter run -d chrome
+
+# 4. Web UI 自动化（Flutter 语义树 + Playwright，PO 分层）
+cd app && flutter build web --release && cd ..
+nohup python -m http.server 8090 --bind 127.0.0.1 --directory app/build/web &
+python -m pytest tests/ui/
 ```
+
+UI 自动化说明：Flutter Web 通过 `SemanticsBinding.ensureSemantics()` 将语义树输出为
+DOM 节点（flt-semantics，aria-label 文本），Playwright 用 `get_by_role` / `_sem()`
+（get_by_text + get_by_label 合并）定位；`fill()` 对语义树输入框不生效，统一用
+「click + Meta+a + Backspace + 键盘输入」方案（见 `pages/base_page.py`）。
+定位器只允许出现在 `pages/` 的 Page Object 中，用例层零 locator。
 
 ## 六、工程状态
 
-- [ ] M0 环境搭建（Flutter SDK + Android SDK + 模拟器）
-- [ ] M1 契约基线 + Mock 后端 + 接口自动化（含审批流场景）
-- [ ] M2 Flutter 企业端核心页面
-- [ ] M3 AI 差旅助手（差标问答 + AI 辅助测试）
-- [ ] M4 Web UI 自动化
+- [x] M0 环境搭建（Flutter SDK + Android SDK + 模拟器）
+- [x] M1 契约基线 + Mock 后端 + 接口自动化（含审批流场景）
+- [x] M2 Flutter 企业端核心页面
+- [x] M3 AI 差旅助手（差标问答 + AI 辅助测试）
+- [x] M4 自动化测试（接口 21 用例 + Web UI 15 用例全绿）
 - [ ] M5 CI 流水线接入
 
 ## 七、声明
