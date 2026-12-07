@@ -1,4 +1,4 @@
-# 携程商旅 B 端 CI：Mock 后端 + Flutter Web 构建 + 接口/UI 自动化 + Allure 报告发布 Pages
+# 企业商旅 B 端 CI：Mock 后端 + Flutter Web 构建 + 接口/UI 自动化 + Allure 报告发布 Pages
 # 报告地址：https://egaamihea.github.io/smart-corporate-travel/
 name: CI
 

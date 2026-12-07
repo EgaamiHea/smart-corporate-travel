@@ -3,7 +3,7 @@
 [![CI](https://github.com/EgaamiHea/smart-corporate-travel/actions/workflows/ci.yml/badge.svg)](https://github.com/EgaamiHea/smart-corporate-travel/actions)
 [![Allure Report](https://img.shields.io/badge/Allure-Report-brightgreen)](https://egaamihea.github.io/smart-corporate-travel/)
 
-企业商旅管理平台（学习项目）：参考携程商旅等产品的公开产品形态做学习复刻，覆盖出差申请审批、差标管控预订、对公月结结算三大业务链，并内置 AI 差旅助手智能体。项目包含 Flutter 客户端（Web + Android 双端）、Flask 契约化 Mock 后端与 pytest + Playwright 自动化测试工程。
+企业商旅管理平台（学习项目）：参考主流 TMC（企业差旅管理）平台的公开业务模式，覆盖出差申请审批、差标管控预订、对公月结结算三大业务链，并内置 AI 差旅助手智能体。项目包含 Flutter 客户端（Web + Android 双端）、Flask 契约化 Mock 后端与 pytest + Playwright 自动化测试工程。
 
 ## 一、项目定位
 
@@ -99,6 +99,9 @@ DOM 节点（flt-semantics，aria-label 文本），Playwright 用 `get_by_role`
 > （首次启用需在仓库 Settings → Pages → Source 选择 `gh-pages` 分支；
 > 本地查看：`allure serve allure-results`）
 
-## 七、声明
+## 七、声明（Disclaimer）
 
-本项目为学习用途的产品形态复刻，参考携程商旅等公开产品功能；代码、命名与品牌无关，不包含任何真实业务数据。
+- 本项目为**个人学习与技术练习项目**，用于练习全栈开发与测试工程化（pytest / Playwright / Allure / CI/CD），**不用于任何商业用途**。
+- 产品形态**参考主流 TMC（企业差旅管理）平台的公开业务模式**，与携程商旅及其关联公司**无任何关联**，非其官方产品，也未获其授权、赞助或认可。
+- 本项目**不包含**上述平台的任何代码、数据、图片、素材或商标，所有界面均由自行编写代码实现。
+- 项目内所有数据（出差申请、差标、预订、结算等）均为 **Mock 虚构数据**，与任何真实企业、个人及业务无关。
