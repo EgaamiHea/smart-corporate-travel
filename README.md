@@ -1,0 +1,86 @@
+# smart-corporate-travel
+
+企业商旅管理平台（学习项目）：参考携程商旅等产品的公开产品形态做学习复刻，覆盖出差申请审批、差标管控预订、对公月结结算三大业务链，并内置 AI 差旅助手智能体。项目包含 Flutter 客户端（Web + Android 双端）、Flask 契约化 Mock 后端与 pytest + Playwright 自动化测试工程。
+
+## 一、项目定位
+
+| 角色 | 说明 |
+|---|---|
+| 被测系统 | Flutter 企业端（Web + Android 模拟器）+ Flask Mock 后端 + AI 差旅助手 |
+| 测试工程 | pytest + Playwright：接口自动化（契约驱动 + 审批流场景）+ Web UI 自动化（Page Object） |
+| 学习目标 | 自动化测试开发工程师方向的面试项目：审批流测试、差标规则验证、对账场景、CI 流水线 |
+
+## 二、架构总览
+
+```
+┌─────────────────────────────────────────────┐
+│  测试工程（pytest + Playwright + Allure）      │
+│  tests/ 用例层 → apis/ + pages/ 封装层        │
+└───────────────┬─────────────────────────────┘
+                │ HTTP
+┌───────────────▼─────────────────────────────┐
+│  backend/  Flask 契约化 Mock 后端（127.0.0.1:8001）│
+│  ├── 出差申请 / 审批流 / 差标管控 / 预订 / 月结   │
+│  └── ai_agent/ AI 差旅助手（代理 DeepSeek）     │
+└───────────────┬─────────────────────────────┘
+                │ HTTP
+┌───────────────▼─────────────────────────────┐
+│  app/  Flutter 企业端（Web + Android）        │
+│  lib/pages/ 工作台/申请单/审批/预订/报表        │
+│  lib/services/ API 调用层                     │
+└─────────────────────────────────────────────┘
+```
+
+## 三、业务链（一期）
+
+1. **申请审批链**：员工提交出差申请 → 部门经理审批 → 超标升级审批 → 通过
+2. **差标管控预订链**：差标内预订 → 超标拦截/特批 → 企业月结支付 → 出票
+3. **月结结算链**：行程归集 → 月结对账 → 开票
+
+接口契约基线见 `docs/`（未确认项以 ❓ 标注）。
+
+## 四、目录结构
+
+```
+smart-corporate-travel/
+├── app/                 # Flutter 企业端（flutter create 生成）
+├── backend/             # Flask Mock 后端 + AI 差旅助手
+├── apis/                # 接口封装层（URL 拼接与请求只允许出现在这里）
+├── pages/               # Page Object 层（定位器只允许出现在类内）
+├── config/              # Settings 单例（环境变量读取，禁止硬编码）
+├── tests/               # 业务用例（pytest.ini 的 testpaths）
+├── conftest.py          # 夹具装配
+├── pytest.ini           # 收集范围、markers、Allure 落盘
+├── docs/                # 系分 + 接口契约基线
+├── requirements.txt     # 唯一依赖入口
+└── .env.example         # 环境变量模板（.env 不入库）
+```
+
+## 五、快速开始
+
+```bash
+# 1. 后端 Mock
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env          # 手动填写 DEEPSEEK_API_KEY
+python -m backend.app         # 默认 127.0.0.1:8001
+
+# 2. 接口测试
+python -m pytest tests/ --tier smoke
+
+# 3. Flutter 客户端（Web 端）
+flutter run -d chrome
+```
+
+## 六、工程状态
+
+- [ ] M0 环境搭建（Flutter SDK + Android SDK + 模拟器）
+- [ ] M1 契约基线 + Mock 后端 + 接口自动化（含审批流场景）
+- [ ] M2 Flutter 企业端核心页面
+- [ ] M3 AI 差旅助手（差标问答 + AI 辅助测试）
+- [ ] M4 Web UI 自动化
+- [ ] M5 CI 流水线接入
+
+## 七、声明
+
+本项目为学习用途的产品形态复刻，参考携程商旅等公开产品功能；代码、命名与品牌无关，不包含任何真实业务数据。
