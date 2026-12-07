@@ -291,7 +291,7 @@ def assistant():
         return err(1001, "query 必填")
     for keyword, answer in _MOCK_QA.items():
         if keyword in query:
-            return {"mode": "mock", "answer": answer}
+            return ok({"mode": "mock", "answer": answer})
     if DEEPSEEK_API_KEY:
         try:
             resp = requests.post(
@@ -307,10 +307,10 @@ def assistant():
             )
             resp.raise_for_status()
             answer = resp.json()["choices"][0]["message"]["content"]
-            return {"mode": "llm", "answer": answer}
+            return ok({"mode": "llm", "answer": answer})
         except Exception:
             pass
-    return {"mode": "mock", "answer": "请咨询差旅顾问获取帮助（可用关键词：差标/报销/审批）。"}
+    return ok({"mode": "mock", "answer": "请咨询差旅顾问获取帮助（可用关键词：差标/报销/审批）。"})
 
 
 if __name__ == "__main__":
