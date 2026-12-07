@@ -8,6 +8,7 @@
 NavigationBar 可见后才可交互。
 """
 import re
+import sys
 
 from playwright.sync_api import Page, expect
 
@@ -18,6 +19,9 @@ _SEMANTICS_TIMEOUT_MS = 60_000
 
 
 class BasePage(object):
+    # 全选快捷键随平台变化：macOS 为 Meta+a，Linux（GitHub Actions CI）为 Control+a
+    _SELECT_ALL = "Meta+a" if sys.platform == "darwin" else "Control+a"
+
     def __init__(self, page: Page):
         self.page = page
 
@@ -63,10 +67,9 @@ class BasePage(object):
         return (el.get_attribute("aria-label") or el.inner_text() or "").strip()
 
     def _clear_field(self, locator):
-        """清空 Flutter 语义输入框：fill("") 不生效，用键盘全选删除模拟真实清空
-        （macOS 全选快捷键为 Meta+a）。"""
+        """清空 Flutter 语义输入框：fill("") 不生效，用键盘全选删除模拟真实清空。"""
         locator.click()
-        self.page.keyboard.press("Meta+a")
+        self.page.keyboard.press(self._SELECT_ALL)
         self.page.keyboard.press("Backspace")
 
     def _set_field(self, locator, value: str):
@@ -74,6 +77,6 @@ class BasePage(object):
         （实测 fill 后 value 属性恒为 None、提交仍是旧值），
         必须聚焦 → 全选删除 → 键盘逐字输入。"""
         locator.click()
-        self.page.keyboard.press("Meta+a")
+        self.page.keyboard.press(self._SELECT_ALL)
         self.page.keyboard.press("Backspace")
         self.page.keyboard.type(value)

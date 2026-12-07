@@ -1,5 +1,8 @@
 # smart-corporate-travel
 
+[![CI](https://github.com/EgaamiHea/smart-corporate-travel/actions/workflows/ci.yml/badge.svg)](https://github.com/EgaamiHea/smart-corporate-travel/actions)
+[![Allure Report](https://img.shields.io/badge/Allure-Report-brightgreen)](https://egaamihea.github.io/smart-corporate-travel/)
+
 企业商旅管理平台（学习项目）：参考携程商旅等产品的公开产品形态做学习复刻，覆盖出差申请审批、差标管控预订、对公月结结算三大业务链，并内置 AI 差旅助手智能体。项目包含 Flutter 客户端（Web + Android 双端）、Flask 契约化 Mock 后端与 pytest + Playwright 自动化测试工程。
 
 ## 一、项目定位
@@ -90,7 +93,11 @@ DOM 节点（flt-semantics，aria-label 文本），Playwright 用 `get_by_role`
 - [x] M2 Flutter 企业端核心页面
 - [x] M3 AI 差旅助手（差标问答 + AI 辅助测试）
 - [x] M4 自动化测试（接口 21 用例 + Web UI 15 用例全绿）
-- [ ] M5 CI 流水线接入
+- [x] M5 CI 流水线接入（GitHub Actions：构建 + 全量测试 + Allure 报告发布 Pages）
+
+> Allure 测试报告：https://egaamihea.github.io/smart-corporate-travel/
+> （首次启用需在仓库 Settings → Pages → Source 选择 `gh-pages` 分支；
+> 本地查看：`allure serve allure-results`）
 
 ## 七、声明
 
