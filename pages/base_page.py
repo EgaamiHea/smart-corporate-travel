@@ -68,15 +68,25 @@ class BasePage(object):
 
     def _clear_field(self, locator):
         """清空 Flutter 语义输入框：fill("") 不生效，用键盘全选删除模拟真实清空。"""
-        locator.click()
+        self._focus_field(locator)
         self.page.keyboard.press(self._SELECT_ALL)
         self.page.keyboard.press("Backspace")
+
+    def _focus_field(self, locator):
+        """点击并等到语义输入框真实聚焦。
+
+        CI 慢环境实测：click 返回时 Flutter 框架尚未把焦点交给内部输入框，
+        紧随的全选/键入会丢给页面（提交仍是默认值），故必须显式等 focused。
+        """
+        locator.click()
+        expect(locator).to_be_focused(timeout=5_000)
 
     def _set_field(self, locator, value: str):
         """向 Flutter 语义输入框写入值：fill() 对语义树输入框不生效
         （实测 fill 后 value 属性恒为 None、提交仍是旧值），
-        必须聚焦 → 全选删除 → 键盘逐字输入。"""
-        locator.click()
+        必须聚焦 → 全选删除 → 键盘逐字输入。
+        type 每键间隔 30ms：慢环境下连发按键会被 Flutter 丢键造成输入不完整。"""
+        self._focus_field(locator)
         self.page.keyboard.press(self._SELECT_ALL)
         self.page.keyboard.press("Backspace")
-        self.page.keyboard.type(value)
+        self.page.keyboard.type(value, delay=30)
