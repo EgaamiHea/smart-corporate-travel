@@ -1,0 +1,170 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"TC-2102 P1 出差申请_预算超差标_标记升级审批。
+
+    步骤：预算填 5000（> 差标 2400）→ 提交申请。
+    预期：消息「申请提交成功：AP0001，差标 2400 元，预算超差标需升级审批」。
+    ","2022","test_application_budget_over_std_requires_higher_approval","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_application","",""
+"TC-2113 P1 结算_开票成功后重复开票_状态机拦截。
+
+    前置：API 造数已审批申请 + 600 元机票预订（booked_app）。
+    步骤：切结算 Tab → 填当前月份 → 申请开票 → 再次申请开票。
+    预期：先「开票成功：INV-{月}-{序号}」，后「账单已开票」。
+    ","2861","test_settlement_invoice_success_then_duplicate_rejected","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_settlement","",""
+"TC-2015 预订_产品类型枚举非法_参数校验失败 (P1)。
+
+    断言：HTTP 400 + code 1001。
+    ","13","test_booking_invalid_product_type_fails","tests","2026-12-08","passed","2026-12-08","","test_booking","",""
+"TC-2007 审批_超差标单普通审批_拦截升级 (P0)。
+
+    断言：HTTP 409 + code 4002，状态保持 PENDING。
+    ","13","test_approve_over_budget_without_force_blocked","tests","2026-12-08","passed","2026-12-08","","test_approval","",""
+"TC-2021 AI助手_query为空_参数校验失败 (P1)。
+
+    断言：HTTP 400 + code 1001。
+    ","6","test_ai_assistant_empty_query_fails","tests","2026-12-08","passed","2026-12-08","","test_ai","",""
+"TC-2002 出差申请_预算超差标_标记升级审批 (P0)。
+
+    断言：need_higher_approval=True，预算原样保留。
+    ","19","test_application_create_over_budget_needs_higher_approval","tests","2026-12-08","passed","2026-12-08","","test_application","",""
+"TC-2012 预订_已审批+差标内_预订成功 (P0)。
+
+    断言：booking_no 生成、charge=COMPANY、金额一致。
+    ","12","test_booking_after_approved_success","tests","2026-12-08","passed","2026-12-08","","test_booking","",""
+"TC-2003 出差申请_缺必填字段_参数校验失败 (P1)。
+
+    断言：HTTP 400 + code 1001。
+    ","5","test_application_create_missing_required_field_fails","tests","2026-12-08","passed","2026-12-08","","test_application","",""
+"TC-2114 P0 AI助手_差标政策问答_mock 模式确定性答案。
+
+    步骤：切 AI 助手 Tab → 按默认问题「我们公司的差标是多少？」提问。
+    预期：答案卡片含「北京/上海 800 元」，且「模式：mock」。
+    ","1837","test_ai_policy_question_returns_mock_answer","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_ai","",""
+"TC-2106 P1 审批_已审批单据再次审批_状态机拦截。
+
+    前置：API 造数已审批通过的申请（approved_app）。
+    步骤：切审批 Tab → 填该单号 → 再点通过。
+    预期：错误提示「申请单状态不允许审批」。
+    ","2184","test_approval_duplicate_approve_rejected","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_approval","",""
+"TC-2017 开票_账单存在_开票成功 (P0)。
+
+    断言：invoice_no 生成、状态 INVOICED、金额与账单一致。
+    ","17","test_settlement_invoice_success","tests","2026-12-08","passed","2026-12-08","","test_settlement","",""
+"TC-2109 P1 预订_差标校验_金额超日限拦截。
+
+    步骤：金额填 2000（> 日限 800）→ 差标校验。
+    预期：消息「超出差标 1200 元（日限 800 元），无法预订」。
+    ","2707","test_booking_policy_check_over_daily_limit_rejected","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_booking","",""
+"TC-2005 审批_差标内申请_通过成功 (P0)。
+
+    断言：状态流转 PENDING → APPROVED，审批日志落一条。
+    ","14","test_approve_normal_application_success","tests","2026-12-08","passed","2026-12-08","","test_approval","",""
+"TC-2013 预订_申请未审批_拦截 (P0)。
+
+    断言：HTTP 409 + code 4002。
+    ","9","test_booking_pending_application_blocked","tests","2026-12-08","passed","2026-12-08","","test_booking","",""
+"TC-2101 P0 出差申请_默认信息提交_成功。
+
+    前置：Mock 环境幂等重置（autouse）。
+    步骤：打开申请页（默认表单）→ 提交申请。
+    预期：消息「申请提交成功：AP0001，差标 2400 元，正常审批流」。
+    ","1440","test_application_submit_default_success","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_application","",""
+"TC-2019 开票_该月无预订_账单不存在 (P1)。
+
+    断言：HTTP 404 + code 4001。
+    ","5","test_settlement_invoice_empty_month_not_found","tests","2026-12-08","passed","2026-12-08","","test_settlement","",""
+"TC-2016 月结账单_有预订_汇总正确 (P0)。
+
+    断言：笔数 1、总额 600、状态 PENDING。
+    ","17","test_settlement_bill_aggregates_bookings","tests","2026-12-08","passed","2026-12-08","","test_settlement","",""
+"TC-2014 预订_金额超差标_拦截 (P1)。
+
+    断言：HTTP 409 + code 4101。
+    ","13","test_booking_exceed_policy_blocked","tests","2026-12-08","passed","2026-12-08","","test_booking","",""
+"TC-2020 AI助手_关键词差标_命中规则模板 (P0)。
+
+    断言：mock 模式（未配 key 时确定性回答），回答包含""差标""关键词。
+    ","6","test_ai_assistant_keyword_hits_mock_answer","tests","2026-12-08","passed","2026-12-08","","test_ai","",""
+"TC-2115 P1 AI助手_未命中关键词问答_兜底指引。
+
+    步骤：改写问题「今天天气如何」（无差标/报销/审批关键词）→ 提问。
+    预期：答案卡片含兜底文案「请咨询差旅顾问获取帮助」，且「模式：mock」。
+    ","2451","test_ai_unknown_question_falls_back_to_guide","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_ai","",""
+"TC-2011 差标校验_金额超差标_返回超额信息 (P1)。
+
+    断言：within_policy=False，exceed_amount=200。
+    ","9","test_policy_check_exceed_limit","tests","2026-12-08","passed","2026-12-08","","test_booking","",""
+"TC-2001 出差申请_差标内创建_成功 (P0)。
+
+    断言：HTTP 200 + code 0 + 申请单号/状态/差标/天数/升级审批标记完整。
+    ","27","test_application_create_within_policy_success","tests","2026-12-08","passed","2026-12-08","","test_application","",""
+"TC-2104 P0 审批_查询状态后通过_全链路。
+
+    前置：UI 提交默认申请（AP0001，PENDING）。
+    步骤：切审批 Tab → 填 AP0001 → 查询状态 → 通过。
+    预期：状态行「申请单 AP0001：张三 → 北京，状态 PENDING，正常审批流」，
+          消息「审批完成：APPROVED」。
+    ","2967","test_approval_query_and_approve_flow","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_approval","",""
+"TC-2008 审批_超差标单特批_通过成功 (P1)。
+
+    断言：force=true 时通过，状态 APPROVED。
+    ","8","test_approve_over_budget_with_force_success","tests","2026-12-08","passed","2026-12-08","","test_approval","",""
+"TC-2111 P0 结算_月结账单查询_展示预订汇总。
+
+    前置：API 造数已审批申请 + 600 元机票预订（booked_app）。
+    步骤：切结算 Tab → 填当前月份 → 查询账单。
+    预期：账单「{当月} 账单：共 1 笔预订，总额 600 元，开票状态 PENDING」。
+    ","2490","test_settlement_bill_query_shows_bookings","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_settlement","",""
+"TC-2010 差标校验_金额在差标内_通过 (P0)。
+
+    断言：within_policy=True，exceed_amount=0，日限 800。
+    ","8","test_policy_check_within_limit","tests","2026-12-08","passed","2026-12-08","","test_booking","",""
+"TC-2107 P1 审批_超标单据_未勾 force 拦截后特批成功。
+
+    步骤：UI 申请预算 5000（超标）→ 审批页直接通过 → 被拦截；
+          勾选「升级审批」开关 → 再次通过。
+    预期：先「超出差标，需升级审批（force=true）」，后「审批完成：APPROVED」。
+    ","3736","test_approval_over_budget_force_upgrade_then_success","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_approval","",""
+"TC-2103 P1 出差申请_目的地清空提交_参数校验拦截。
+
+    步骤：清空目的地城市 → 提交申请。
+    预期：错误提示「employee/dept/dest_city/start_date/end_date/purpose 必填」。
+    ","1861","test_application_empty_dest_city_rejected","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_application","",""
+"TC-2004 出差申请_结束日期早于开始_参数校验失败 (P1)。
+
+    断言：HTTP 400 + code 1001。
+    ","5","test_application_create_invalid_date_range_fails","tests","2026-12-08","passed","2026-12-08","","test_application","",""
+"TC-2112 P1 结算_无预订月份开票_拦截。
+
+    前置：仅幂等重置（无任何预订）。
+    步骤：切结算 Tab → 填当前月份 → 直接申请开票。
+    预期：错误提示「账单不存在（该月无预订）」。
+    ","2377","test_settlement_invoice_without_bookings_rejected","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_settlement","",""
+"TC-2009 审批_重复审批_状态冲突 (P1)。
+
+    断言：第二次审批 HTTP 409 + code 4002。
+    ","13","test_approve_twice_conflict","tests","2026-12-08","passed","2026-12-08","","test_approval","",""
+"TC-2105 P1 审批_查询不存在单号_错误提示。
+
+    步骤：切审批 Tab → 查询默认占位单号 AP-1000（reset 后不存在）。
+    预期：错误提示「申请单不存在」。
+    ","1718","test_approval_query_missing_application_shows_error","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_approval","",""
+"TC-2018 开票_重复开票_状态冲突 (P1)。
+
+    断言：第二次 HTTP 409 + code 4002。
+    ","25","test_settlement_invoice_twice_conflict","tests","2026-12-08","passed","2026-12-08","","test_settlement","",""
+"TC-2006 审批_驳回申请_状态流转 (P0)。
+
+    断言：状态流转 PENDING → REJECTED。
+    ","9","test_approve_reject_application","tests","2026-12-08","passed","2026-12-08","","test_approval","",""
+"TC-2108 P0 预订_差标校验_金额在差标内通过。
+
+    前置：API 造数已审批通过的申请（approved_app）。
+    步骤：切预订 Tab → 填申请单号 → 差标校验（默认金额 600）。
+    预期：消息「差标校验通过（日限 800 元）」。
+    ","2574","test_booking_policy_check_within_limit","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_booking","",""
+"TC-2110 P0 预订_企业预订_月结成功。
+
+    前置：API 造数已审批通过的申请（approved_app）。
+    步骤：切预订 Tab → 填申请单号 → 企业预订（默认 600 元）。
+    预期：消息「预订成功：BK0002（COMPANY 支付）」（单号按幂等造数序列）。
+    ","2699","test_booking_submit_success_company_charge","tests.ui","2026-12-08","passed","2026-12-08","","test_ui_booking","",""
