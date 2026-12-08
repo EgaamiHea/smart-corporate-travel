@@ -42,12 +42,21 @@
 
 接口契约基线见 `docs/`（未确认项以 ❓ 标注）。
 
+### 数据互通（与 C 端 smart-travel-app）
+
+企业预订前可经资源代理查询 C 端机票/酒店/门票资源：
+
+- 入口：`POST /api/resources/search`（透明代理，契约 `docs/api_resources_contract.md`，版本 `interop-v0.1`）
+- 上游地址/凭据：`.env` 中 `TRAVEL_APP_BASE_URL`（默认 `http://127.0.0.1:8000`）与 `TRAVEL_APP_TOKEN`（需与 C 端 `API_TOKEN` 一致）
+- 互通用例：`tests/test_resources.py`（TC-3001~TC-3007，C 端不可达时自动 skip）
+- 双端统一启动/测试入口：仓库同级 `ws-tools/`（`start.sh` / `test.sh` 等，见其 README）
+
 ## 四、目录结构
 
 ```
 smart-corporate-travel/
 ├── app/                 # Flutter 企业端（flutter create 生成）
-├── backend/             # Flask Mock 后端 + AI 差旅助手
+├── backend/             # Flask Mock 后端 + AI 差旅助手 + C 端资源代理
 ├── apis/                # 接口封装层（URL 拼接与请求只允许出现在这里）
 ├── pages/               # Page Object 层（定位器只允许出现在类内）
 ├── config/              # Settings 单例（环境变量读取，禁止硬编码）
@@ -66,7 +75,7 @@ smart-corporate-travel/
 # 1. 后端 Mock
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # 手动填写 DEEPSEEK_API_KEY
+cp .env.example .env          # 手动填写 DEEPSEEK_API_KEY；互通另配 TRAVEL_APP_BASE_URL/TRAVEL_APP_TOKEN
 python -m backend.app         # 默认 127.0.0.1:8001
 
 # 2. 接口测试
@@ -100,6 +109,7 @@ DOM 节点（flt-semantics，aria-label 文本），Playwright 用 `get_by_role`
 - [x] M4 自动化测试（接口 21 用例 + Web UI 15 用例全绿）
 - [x] M5 CI 流水线接入（GitHub Actions：构建 + 全量测试 + Allure 报告发布 Pages）
 - [x] M6 性能测试（locust 轻写重读模型：财务高频查询 + 低频审批预订，详见 perf/README.md）
+- [x] M7 双端工作区整合（C 端资源代理互通 interop-v0.1 + ws-tools 协调脚本 + 治理设施同步对齐）
 
 > Allure 测试报告：https://egaamihea.github.io/smart-corporate-travel/
 > （首次启用需在仓库 Settings → Pages → Source 选择 `gh-pages` 分支；

@@ -11,6 +11,7 @@ from datetime import datetime
 import requests
 from flask import Flask, jsonify, request
 
+from .resources import create_resources_blueprint
 from .store import daily_limit, store
 
 API_TOKEN = os.environ.get("API_TOKEN", "dev-token")
@@ -54,6 +55,7 @@ def valid_date(value):
 
 
 app = Flask(__name__)
+app.register_blueprint(create_resources_blueprint(require_token, ok, err))
 
 
 @app.after_request

@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 from apis.base_api import ApiClient
 from apis.business_api import AdminApi, AiApi, ApplicationApi, BookingApi, \
-    PolicyApi, SettlementApi
+    PolicyApi, ResourcesApi, SettlementApi
 from config.settings import settings
 
 
@@ -94,6 +94,12 @@ def policy_api(api_client):
 @pytest.fixture(scope="session")
 def booking_api(api_client):
     return BookingApi(api_client)
+
+
+@pytest.fixture(scope="session")
+def resources_api(api_client):
+    """C 端资源代理（互通：依赖 C 端 8000 在线，用例层自行 skip 探测）。"""
+    return ResourcesApi(api_client)
 
 
 @pytest.fixture(scope="session")

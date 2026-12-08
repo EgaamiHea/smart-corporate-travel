@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """企业商旅接口封装（契约：docs/api_*_contract.md）。"""
+from config.settings import settings
 
 
 class ApplicationApi(object):
@@ -33,6 +34,28 @@ class PolicyApi(object):
         return self._client.post("/api/policy/check", {
             "application_id": application_id, "product_type": product_type, "amount": amount,
         })
+
+
+class ResourcesApi(object):
+    """C 端资源代理（契约：docs/api_resources_contract.md，interop-v0.1）。"""
+
+    def __init__(self, client):
+        self._client = client
+
+    def search(self, resource_type, params):
+        return self._client.post("/api/resources/search", {
+            "resource_type": resource_type, "params": params,
+        })
+
+    def upstream_health(self):
+        """C 端上游可达性探测（互通用例 skip 判据；地址从 settings 读取）。"""
+        if not settings.interop_ready:
+            return False
+        try:
+            status, body = self._client.get(settings.TRAVEL_APP_BASE_URL + "/healthz")
+            return status == 200 and body.get("code") == 0
+        except Exception:
+            return False
 
 
 class BookingApi(object):
