@@ -52,6 +52,7 @@ smart-corporate-travel/
 ├── pages/               # Page Object 层（定位器只允许出现在类内）
 ├── config/              # Settings 单例（环境变量读取，禁止硬编码）
 ├── tests/               # 业务用例（pytest.ini 的 testpaths）
+├── perf/                # 性能压测（locust 场景脚本 + 基线报告）
 ├── conftest.py          # 夹具装配
 ├── pytest.ini           # 收集范围、markers、Allure 落盘
 ├── docs/                # 系分 + 接口契约基线
@@ -78,6 +79,10 @@ flutter run -d chrome
 cd app && flutter build web --release && cd ..
 nohup python -m http.server 8090 --bind 127.0.0.1 --directory app/build/web &
 python -m pytest tests/ui/
+
+# 5. 性能压测（前置：后端已启动；场景模型见 perf/README.md）
+.venv/bin/locust -f perf/locustfile.py --host http://127.0.0.1:8001 \
+    --headless -u 20 -r 5 -t 60s --csv perf/baseline
 ```
 
 UI 自动化说明：Flutter Web 通过 `SemanticsBinding.ensureSemantics()` 将语义树输出为
@@ -94,6 +99,7 @@ DOM 节点（flt-semantics，aria-label 文本），Playwright 用 `get_by_role`
 - [x] M3 AI 差旅助手（差标问答 + AI 辅助测试）
 - [x] M4 自动化测试（接口 21 用例 + Web UI 15 用例全绿）
 - [x] M5 CI 流水线接入（GitHub Actions：构建 + 全量测试 + Allure 报告发布 Pages）
+- [x] M6 性能测试（locust 轻写重读模型：财务高频查询 + 低频审批预订，详见 perf/README.md）
 
 > Allure 测试报告：https://egaamihea.github.io/smart-corporate-travel/
 > （首次启用需在仓库 Settings → Pages → Source 选择 `gh-pages` 分支；
